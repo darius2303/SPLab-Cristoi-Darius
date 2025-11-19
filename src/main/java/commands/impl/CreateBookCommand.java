@@ -3,7 +3,7 @@ package commands.impl;
 import commands.Command;
 import commands.CommandContext;
 import commands.CommandResult;
-import model.Book;
+import model.ApiBook;
 
 public class CreateBookCommand implements Command<Object> {
     private final CommandContext ctx;
@@ -11,7 +11,7 @@ public class CreateBookCommand implements Command<Object> {
     @Override
     public CommandResult<Object> execute() {
         try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
-        Book created = ctx.booksService.create(ctx.book);
+        ApiBook created = ctx.booksService.create(ctx.apiBook);
         return CommandResult.ok(created);
     }
 }

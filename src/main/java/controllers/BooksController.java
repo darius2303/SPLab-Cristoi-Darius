@@ -5,7 +5,7 @@ import commands.CommandContext;
 import commands.impl.*;
 import commands.executors.AsyncCommandExecutor;
 import commands.executors.CommandExecutor;
-import model.Book;
+import model.ApiBook;
 import model.TaskStatus;
 import service.BooksService;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -43,16 +43,16 @@ public class BooksController {
     }
 
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody Book book) {
-        CommandResult<?> createCommand = new CreateBookCommand(new CommandContext(booksService, null, book)).execute() ;
-        String taskId = asyncExecutor.submit(new CreateBookCommand(new CommandContext(booksService, null, book)));
+    public ResponseEntity<?> create(@RequestBody ApiBook apiBook) {
+        CommandResult<?> createCommand = new CreateBookCommand(new CommandContext(booksService, null, apiBook)).execute() ;
+        String taskId = asyncExecutor.submit(new CreateBookCommand(new CommandContext(booksService, null, apiBook)));
         URI location = URI.create("/books/tasks/" + taskId);
         return ResponseEntity.accepted().location(location).body("taskId=" + taskId);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> update(@PathVariable Long id, @RequestBody Book book) {
-        CommandResult<?> r = syncExecutor.execute(new UpdateBookCommand(new CommandContext(booksService, id, book)));
+    public ResponseEntity<?> update(@PathVariable Long id, @RequestBody ApiBook apiBook) {
+        CommandResult<?> r = syncExecutor.execute(new UpdateBookCommand(new CommandContext(booksService, id, apiBook)));
         return r.isSuccess() ? ResponseEntity.ok(r.getPayload()) : ResponseEntity.notFound().build();
     }
 
