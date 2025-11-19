@@ -7,11 +7,15 @@ import model.ApiBook;
 
 public class UpdateBookCommand implements Command<ApiBook> {
     private final CommandContext ctx;
-    public UpdateBookCommand(CommandContext ctx) { this.ctx = ctx; }
+
+    public UpdateBookCommand(CommandContext ctx) {
+        this.ctx = ctx;
+    }
+
     @Override
     public CommandResult<ApiBook> execute() {
         return ctx.booksService.update(ctx.id, ctx.apiBook)
-                .map(b -> CommandResult.ok(b))
+                .map(CommandResult::ok)
                 .orElse(CommandResult.fail("Not found"));
     }
 }
