@@ -12,14 +12,12 @@ public class Song {
     private String title;
     private String artist;
     private String album;
-    private int duration; // durata in secunde
+    private int duration; // in secunde
     private String genre;
 
-    // constructor gol (obligatoriu pentru JPA)
     public Song() {
     }
 
-    // constructor cu parametri
     public Song(String title, String artist, String album, int duration, String genre) {
         this.title = title;
         this.artist = artist;

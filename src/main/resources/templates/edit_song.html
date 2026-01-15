@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Modifică melodie</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<h1>Modifică melodie</h1>
+
+<form th:action="@{/web/songs/update}" th:object="${song}" method="post">
+    <input type="hidden" th:field="*{id}" />
+    <input type="text" th:field="*{title}" placeholder="Titlu" required />
+    <input type="text" th:field="*{artist}" placeholder="Artist" required />
+    <input type="text" th:field="*{album}" placeholder="Album" />
+    <input type="number" th:field="*{duration}" placeholder="Durata (sec)" />
+    <input type="text" th:field="*{genre}" placeholder="Gen" />
+    <button type="submit">Salvează modificările</button>
+</form>
+
+<a class="back-link" href="/web/songs">Înapoi la playlist</a>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Playlist Manager</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<h1>Playlist Manager</h1>
+
+<h2>Adaugă melodie</h2>
+<form th:action="@{/web/songs/add}" th:object="${newSong}" method="post">
+    <input type="text" th:field="*{title}" placeholder="Titlu" required />
+    <input type="text" th:field="*{artist}" placeholder="Artist" required />
+    <input type="text" th:field="*{album}" placeholder="Album" />
+    <input type="number" th:field="*{duration}" placeholder="Durata (sec)" />
+    <input type="text" th:field="*{genre}" placeholder="Gen" />
+    <button type="submit">Adaugă</button>
+</form>
+<h2>Filtrare / Sortare</h2>
+<form th:action="@{/web/songs/filter}" method="get">
+    <input type="text" name="artist" placeholder="Filtrează după artist" />
+    <input type="text" name="genre" placeholder="Filtrează după gen" />
+    <select name="sort">
+        <option value="">Sortare</option>
+        <option value="duration">După durată</option>
+    </select>
+    <button type="submit">Aplică</button>
+</form>
+
+
+<h2>Melodii</h2>
+<table border="1">
+    <tr>
+        <th>Titlu</th>
+        <th>Artist</th>
+        <th>Album</th>
+        <th>Durata</th>
+        <th>Gen</th>
+        <th>Acțiuni</th>
+    </tr>
+    <tr th:each="song : ${songs}">
+        <td th:text="${song.title}"></td>
+        <td th:text="${song.artist}"></td>
+        <td th:text="${song.album}"></td>
+        <td th:text="${song.duration}"></td>
+        <td th:text="${song.genre}"></td>
+        <td>
+            <a th:href="@{/web/songs/edit/{id}(id=${song.id})}">Modifică</a> |
+            <a th:href="@{/web/songs/delete/{id}(id=${song.id})}">Șterge</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
